@@ -523,6 +523,7 @@ canvas.addEventListener("click", (e) => {
   f.baseY = Math.max(groundY, e.clientY);
   flowers.push(f);
   flowers.sort((a, b) => a.baseY - b.baseY);
+  if (window.gardenMusic) window.gardenMusic.chime(); // sparkle sound (music.js)
 });
 
 // Pointer events cover mouse, finger and pen, so swiping on a phone makes a breeze too

@@ -79,6 +79,70 @@ button:hover {
   box-shadow: 0 6px 20px rgba(255, 150, 210, 0.25);
 }
 
+/* Link to the real song on YouTube Music */
+.song-link {
+  display: inline-block;
+  margin-top: 12px;
+  pointer-events: auto;
+  color: #ffe9a8;
+  font-size: 0.9rem;
+  font-style: italic;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 233, 168, 0.35);
+  background: rgba(255, 233, 168, 0.08);
+  backdrop-filter: blur(6px);
+  transition: background 0.25s, transform 0.25s;
+}
+
+.song-link:hover {
+  background: rgba(255, 233, 168, 0.2);
+  transform: translateY(-2px);
+}
+
+/* "Tap to start" message, gone once the music starts */
+.tap-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  color: #fff3fa;
+  font-size: 1.05rem;
+  font-style: italic;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(20, 10, 40, 0.45);
+  border: 1px solid rgba(255, 210, 235, 0.3);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: pulse 2.2s ease-in-out infinite;
+  transition: opacity 0.8s;
+}
+
+.music-on .tap-hint {
+  opacity: 0;
+  animation: none;
+}
+
+/* Round mute button, bottom-right corner */
+#muteBtn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
 @keyframes shimmer {
   from { background-position: 0% 50%; }
   to   { background-position: 300% 50%; }
